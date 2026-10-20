@@ -44,6 +44,8 @@
             </button>
 
             <button class="btn btn-dark" id="deleteProduct">Xoá</button>
+
+            <button class="btn btn-dark" id="xemGioHang">Giỏ hàng</button>
         </div>
 
         <!-- info modal -->
@@ -139,6 +141,7 @@
                         <th scope="col">Tồn kho</th>
                         <th scope="col">Hình ảnh</th>
                         <th scope="col">Xoá</th>
+                        <th scope="col">Thêm vào giỏ hàng</th>
                     </tr>
                 </thead>
                 <tbody id="tbody">
@@ -153,6 +156,8 @@
                         <td class="align-middle"><img src="" alt="" class="product-img" style="width: 50px;"></td>
                         <td class="product-btn-delete text-center align-middle"><button class="btn btn-danger"
                                 onclick="deleteButton()"><i class="fa-solid fa-trash"></i></button></td>
+                        <td class="product-btn-add text-center align-middle"><button class="btn btn-dark"
+                                onclick="addButton()">+</button></td>
                     </tr>
 
                 </tbody>
