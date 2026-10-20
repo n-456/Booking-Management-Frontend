@@ -54,6 +54,14 @@ tbody.addEventListener("click", (e) => {
         return;
     }
 
+    const addBtn = e.target.closest(".product-btn-add");
+    if (addBtn) {
+        e.stopPropagation();
+        const id = row.querySelector(".product-id").innerText;
+        addButton(id, row);
+        return;
+    }
+
     removeActiveRow();
     row.classList.add("active-tr");
 });
@@ -125,7 +133,7 @@ search.addEventListener("submit", async (e) => {
 async function loadProducts(page, productName = "") {
     document.getElementById("info-search").innerText = "";
     document.querySelector("#search input").value = "";
-    
+
     try {
 
         paginationEl.classList.add("d-none");
@@ -310,7 +318,40 @@ function deleteButton(id, row) {
     );
 }
 
+// Giỏ hàng
+const cart = [];
 
+// Thêm sản phẩm vào giỏ hàng
+async function addButton(id, row) {
+    try {
+        if (id != undefined) {
+            const orderDetailData = {
+                orderId: 1,
+                productId: id,
+                quantity: 1,
+                unitPrice: 1,
+                discount: 0
+            }
+            const response = await fetch(`${urlBE}/orderDetails`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(orderDetailData)
+            });
+
+            if (!response.ok) throw new Error(`Thêm thất bại: ${response.status}`);
+
+            cart.push(id);
+            console.log(cart)
+        }
+    } catch (error) {
+        console.error("Lỗi thêm:", error);
+    }
+}
+
+
+document.getElementById("xemGioHang").addEventListener("click", () => {
+
+})
 
 // Hiển thị sản phẩm vào Table
 async function renderProducts(products) {
