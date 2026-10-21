@@ -321,8 +321,14 @@ function deleteButton(id, row) {
 // Giỏ hàng
 const cart = [];
 
+function addButton(id, row) {
+    if (id != undefined) {
+        cart.push({ "id": id, "num": 1 });
+    }
+}
+
 // Thêm sản phẩm vào giỏ hàng
-async function addButton(id, row) {
+async function addButton2(id, row) {
     try {
         if (id != undefined) {
             const orderDetailData = {
@@ -340,7 +346,7 @@ async function addButton(id, row) {
 
             if (!response.ok) throw new Error(`Thêm thất bại: ${response.status}`);
 
-            cart.push(id);
+            cart.push({ "id": id, "num": 1 });
             console.log(cart)
         }
     } catch (error) {
@@ -349,9 +355,53 @@ async function addButton(id, row) {
 }
 
 
-document.getElementById("xemGioHang").addEventListener("click", () => {
+document.getElementById("xemGioHang").addEventListener("click", async () => {
+    console.log("Giỏ hàng hiện tại:", cart);
 
-})
+    try {
+
+        paginationEl.classList.add("d-none");
+        document.getElementById("tbody").classList.add("d-none");
+        await openModal();
+        document.getElementById("info").innerText = "";
+
+
+        const promises = cart.map(async (item) => {
+            const response = await fetch(`${urlBE}/products/${item.id}`);
+
+            await closeModal();
+            document.getElementById("tbody").classList.remove("d-none");
+
+            if (!response.ok) {
+                throw new Error(`Lỗi khi tải sản phẩm ID: ${item.id}`);
+            }
+            const product = await response.json();
+
+            return {
+                ...product,
+                num: item.num
+            };
+        });
+
+        const productsData = await Promise.all(promises);
+
+        clearProducts();
+
+        const productsList = productsData.content !== undefined ? productsData.content : productsData;
+
+        if (!productsList || productsList.length == 0) {
+            document.getElementById("info-search").innerText = `Không tìm thấy sản phẩm "${productName}"`;
+            paginationEl.classList.add("d-none");
+            return;
+        }
+
+        await renderProducts(productsList);
+        console.log("Thông tin chi tiết kèm số lượng:", productsData);
+
+    } catch (error) {
+        console.error("Có lỗi xảy ra:", error);
+    }
+});
 
 // Hiển thị sản phẩm vào Table
 async function renderProducts(products) {
