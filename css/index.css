@@ -50,3 +50,10 @@
   .dropdown-item:active {
     background-color: #3a3a3a;
   }
+
+  #cartDetail {
+    background-color: blue;
+    position: fixed;
+    top: 100px;
+    right: 100px;
+  }
