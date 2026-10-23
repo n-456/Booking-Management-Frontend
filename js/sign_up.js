@@ -20,10 +20,10 @@ form.addEventListener('submit', e => {
 function submitForm() {
 
     const customerData = {
-        name: document.getElementById("name").value,
-        phone: document.getElementById("phone").value,
-        email: document.getElementById("email").value,
-        pass: document.getElementById("pwd").value
+        username: document.getElementById("name").value,
+        // phone: document.getElementById("phone").value,
+        // email: document.getElementById("email").value,
+        password: document.getElementById("pwd").value
     };
 
     addCustomer(customerData);
@@ -36,7 +36,7 @@ async function addCustomer(customerData) {
     $('#load').show();
 
     try {
-        const response = await fetch(`${urlBE}/customers`, {
+        const response = await fetch(`${urlBE}/api/auth/register`, {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
@@ -54,15 +54,14 @@ async function addCustomer(customerData) {
             headers: {
                 'Content-Type': 'application/json'
             },
-            credentials: 'include',
             body: JSON.stringify(customerData)
         })
 
-        const newCustomer = await responseLogin.json();
+        let jwt = responseLogin;
 
-        console.log("Thêm thành công: ", newCustomer);
+        console.log("Thêm thành công: ", jwt);
         form.reset();
-        localStorage.setItem("user", JSON.stringify(newCustomer));
+        localStorage.setItem("user", JSON.stringify(jwt));
 
         transPage("../index.html");
 
