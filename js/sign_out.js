@@ -4,24 +4,27 @@ document.addEventListener("click", (e) => {
 
     e.preventDefault();
     console.log("Đã bấm đăng xuất");
-    
-    if (typeof handleSignOut === "function") {
-        handleSignOut();
-    }
+
+    // if (typeof handleSignOut === "function") {
+    //     handleSignOut();
+    // }
+
+    localStorage.removeItem("token");
+    checkLoginState();
 });
 
-function handleSignOut() {
-    fetch(`${urlBE}/api/auth/logout`, {
-        method: 'POST',
-        credentials: 'include'
-    })
-        .then(response => {
-            if (response.status == 200) {
-                localStorage.removeItem("user");
-                checkLoginState();
-            }
-        })
-        .catch(err => console.error("Lỗi đăng xuất:", err));
-}
+// function handleSignOut() {
+//     fetch(`${urlBE}/api/auth/logout`, {
+//         method: 'POST',
+//         credentials: 'include'
+//     })
+//         .then(response => {
+//             if (response.status == 200) {
+//                 localStorage.removeItem("user");
+//                 checkLoginState();
+//             }
+//         })
+//         .catch(err => console.error("Lỗi đăng xuất:", err));
+// }
 
 
