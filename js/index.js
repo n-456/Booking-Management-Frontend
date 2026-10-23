@@ -4,7 +4,7 @@ const urlBE = "https://booking-management-backend-kdwt.onrender.com";
 
 // Định nghĩa hàm kiểm tra trạng thái đăng nhập
 function checkLoginState() {
-    const user = localStorage.getItem("user");
+    const token = localStorage.getItem("token");
     const dropdown1 = document.getElementById("dropdown_1");
     const dropdown2 = document.getElementById("dropdown_2");
 
@@ -13,7 +13,7 @@ function checkLoginState() {
         return;
     }
 
-    if (!user || user === "") {
+    if (!token || token === "") {
         // Chưa đăng nhập
         console.log("chưa đăng nhập");
         dropdown1?.classList.remove("d-none");

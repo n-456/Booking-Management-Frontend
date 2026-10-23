@@ -35,6 +35,8 @@ async function addCustomer(customerData) {
 
     $('#load').show();
 
+    await openModal();
+
     try {
         const response = await fetch(`${urlBE}/api/auth/register`, {
             method: "POST",
@@ -57,14 +59,13 @@ async function addCustomer(customerData) {
             body: JSON.stringify(customerData)
         })
 
-        let jwt = responseLogin;
+        let token = responseLogin;
 
-        console.log("Thêm thành công: ", jwt);
+        console.log("Thêm thành công: ", token);
         form.reset();
-        localStorage.setItem("user", JSON.stringify(jwt));
-
+        localStorage.setItem("token", JSON.stringify(token));
+        await closeModal();
         transPage("../index.html");
-
 
     } catch (error) {
         console.error("Lỗi: ", error);
