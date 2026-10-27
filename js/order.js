@@ -1,4 +1,4 @@
-const urlBE = "https://booking-management-backend-kdwt.onrender.com";
+// let urlBE = "https://booking-management-backend-kdwt.onrender.com";
 // const urlBE = "http://localhost:8080";
 
 const form = document.querySelector("#order-form");
@@ -61,11 +61,22 @@ document.addEventListener("click", async (e) => {
     await loadOrders(page, customerName);
 });
 
+
 // Chọn hoặc lắng nghe sự kiện click chung trên tbody
 tbody.addEventListener("click", (e) => {
     const row = e.target.closest("tr");
     if (!row || row.id === "row-order-template") return;
 
+    // Nút chuyển qua trang OrderDetail
+    const detailBtn = e.target.closest(".order-btn-detail");
+    if (detailBtn) {
+        e.stopPropagation();
+        const id = row.querySelector(".order-id").innerText;
+        goToOrderDetail(id);
+        return;
+    }
+
+    // Nút xóa đơn hàng
     const deleteBtn = e.target.closest(".order-btn-delete");
     if (deleteBtn) {
         e.stopPropagation();
@@ -77,6 +88,15 @@ tbody.addEventListener("click", (e) => {
     removeActiveRow();
     row.classList.add("active-tr");
 });
+
+// Hàm chuyển hướng sang trang OrderDetail
+function goToOrderDetail(orderId) {
+    // Lưu orderId vào localStorage để trang order-detail tự động nhận diện và lọc
+    localStorage.setItem("selectedOrderId", orderId);
+    
+    // Chuyển hướng sang trang chi tiết đơn hàng
+    window.location.href = "orderDetail.html"; 
+}
 
 // Bấm nút Tất cả đơn hàng
 document.getElementById("allOrder").addEventListener("click", () => {
@@ -152,18 +172,33 @@ async function addOrder(orderData) {
     await openModal();
 
     try {
+        let accessToken = localStorage.getItem('accessToken');
         const response = await fetch(`${urlBE}/orders`, {
             method: "POST",
-            headers: { "Content-Type": "application/json" },
+            headers: {
+                'Authorization': `Bearer ${accessToken}`,
+                'Content-Type': 'application/json'
+            },
             body: JSON.stringify(orderData)
         });
 
+        if (response.status === 403) {
+            transPage("forbiden.html");
+            return;
+        }
         if (!response.ok) throw new Error(`Thêm thất bại: ${response.status}`);
 
         const pageCount = document.querySelectorAll(".pagination .page-link").length;
         const targetPage = Math.max(pageCount - 2, 0);
 
-        const response2 = await fetch(`${urlBE}/orders?page=${targetPage}`);
+        accessToken = localStorage.getItem('accessToken');
+        const response2 = await fetch(`${urlBE}/orders?page=${targetPage}`, {
+            method: "GET",
+            headers: {
+                'Authorization': `Bearer ${accessToken}`,
+                'Content-Type': 'application/json'
+            }
+        });
         const data = await response2.json();
         if (data.numberOfElements != 0) {
             await loadOrders(targetPage);
@@ -199,12 +234,20 @@ async function updateOrder(orderData) {
     await openModal();
 
     try {
+        let accessToken = localStorage.getItem('accessToken');
         const response = await fetch(`${urlBE}/orders/${id}`, {
             method: "PUT",
-            headers: { "Content-Type": "application/json" },
+            headers: {
+                'Authorization': `Bearer ${accessToken}`,
+                'Content-Type': 'application/json'
+            },
             body: JSON.stringify(orderData)
         });
 
+        if (response.status === 403) {
+            transPage("forbiden.html");
+            return;
+        }
         if (!response.ok) throw new Error(`Sửa thất bại: ${response.status}`);
         const activePageLink = document.querySelector(".pagination .page-item.active .page-link");
         const currentPage = activePageLink ? Number(activePageLink.dataset.page) : 0;
@@ -237,10 +280,19 @@ async function deleteOrder(id, row) {
     await openModal();
 
     try {
+        let accessToken = localStorage.getItem('accessToken');
         const response = await fetch(`${urlBE}/orders/${id}`, {
-            method: "DELETE"
+            method: "DELETE",
+            headers: {
+                'Authorization': `Bearer ${accessToken}`,
+                'Content-Type': 'application/json'
+            },
         });
 
+        if (response.status === 403) {
+            transPage("forbiden.html");
+            return;
+        }
         if (!response.ok) throw new Error(`Xóa thất bại: ${response.status}`);
 
         const activePageLink = document.querySelector(".pagination .page-item.active .page-link");
@@ -299,12 +351,23 @@ async function loadOrders(page, customerName = "") {
 
         document.getElementById("info").innerText = "";
 
-        const response = await fetch(`${urlBE}/orders?page=${page}&customerName=${encodeURIComponent(customerName)}`);
+        let accessToken = localStorage.getItem('accessToken');
+        const response = await fetch(`${urlBE}/orders?page=${page}&customerName=${encodeURIComponent(customerName)}`, {
+            method: "GET",
+            headers: {
+                'Authorization': `Bearer ${accessToken}`,
+                'Content-Type': 'application/json'
+            }
+        });
 
         await closeModal();
         paginationEl.classList.remove("d-none");
         document.getElementById("tbody").classList.remove("d-none");
 
+        if (response.status === 403) {
+            transPage("forbiden.html");
+            return;
+        }
         if (!response.ok) throw new Error(`GET lỗi: ${response.status}`);
 
         const data = await response.json();
@@ -343,12 +406,23 @@ async function loadOrdersWithoutCustomer(page) {
 
         document.getElementById("info").innerText = "";
 
-        const response = await fetch(`${urlBE}/orders/nocustomer?page=${page}`);
+        let accessToken = localStorage.getItem('accessToken');
+        const response = await fetch(`${urlBE}/orders/nocustomer?page=${page}`, {
+            method: "GET",
+            headers: {
+                'Authorization': `Bearer ${accessToken}`,
+                'Content-Type': 'application/json'
+            }
+        });
 
         await closeModal();
         paginationEl.classList.remove("d-none");
         document.getElementById("tbody").classList.remove("d-none");
 
+        if (response.status === 403) {
+            transPage("forbiden.html");
+            return;
+        }
         if (!response.ok) throw new Error(`GET lỗi: ${response.status}`);
 
         const data = await response.json();
@@ -358,7 +432,7 @@ async function loadOrdersWithoutCustomer(page) {
         const ordersList = data.content !== undefined ? data.content : data;
 
         if (!ordersList || ordersList.length == 0) {
-            document.getElementById("info-search").innerText = `Không tìm thấy đơn hàng "${customerName}"`;
+            document.getElementById("info-search").innerText = `Không tìm thấy đơn hàng`;
             paginationEl.classList.add("d-none");
             return;
         }
@@ -441,13 +515,11 @@ async function renderPagination(totalPages, currentPage) {
     `;
 
     pagination.innerHTML = html;
-
 }
 
 
 // Cập nhật lại các cell trên một Row
 function updateRowUI(row, orderData) {
-    // row.querySelector(".order-customerId").textContent = orderData.customerId;
     row.querySelector(".order-orderDate").textContent = formatDate(orderData.orderDate);
     row.querySelector(".order-status").textContent = orderData.status;
     row.querySelector(".order-shippedDate").textContent = formatDate(orderData.shippedDate);

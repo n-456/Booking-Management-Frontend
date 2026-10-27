@@ -1,4 +1,4 @@
-const urlBE = "https://booking-management-backend-kdwt.onrender.com";
+let urlBE = "https://booking-management-backend-kdwt.onrender.com";
 
 let accessToken = localStorage.getItem('accessToken');
 

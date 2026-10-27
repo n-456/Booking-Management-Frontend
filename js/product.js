@@ -1,4 +1,4 @@
-const urlBE = "https://booking-management-backend-kdwt.onrender.com";
+// let urlBE = "https://booking-management-backend-kdwt.onrender.com";
 // const urlBE = "http://localhost:8080";
 
 const form = document.querySelector("#product-form");
@@ -155,6 +155,10 @@ async function loadProducts(page, productName = "") {
         paginationEl.classList.remove("d-none");
         document.getElementById("tbody").classList.remove("d-none");
 
+        if (response.status === 403) {
+            transPage("forbiden.html");
+            return;
+        }
         if (!response.ok) throw new Error(`GET lỗi: ${response.status}`);
 
         const data = await response.json();
@@ -201,6 +205,10 @@ async function addProduct(productData) {
             body: JSON.stringify(productData)
         });
 
+        if (response.status === 403) {
+            transPage("forbiden.html");
+            return;
+        }
         if (!response.ok) throw new Error(`Thêm thất bại: ${response.status}`);
 
         const pageCount = document.querySelectorAll(".pagination .page-link").length;
@@ -259,6 +267,10 @@ async function updateProduct(productData) {
             body: JSON.stringify(productData)
         });
 
+        if (response.status === 403) {
+            transPage("forbiden.html");
+            return;
+        }
         if (!response.ok) throw new Error(`Sửa thất bại: ${response.status}`);
 
         updateRowUI(row, productData);
@@ -298,6 +310,10 @@ async function deleteProduct(id, row) {
             },
         });
 
+        if (response.status === 403) {
+            transPage("forbiden.html");
+            return;
+        }
         if (!response.ok) throw new Error(`Xóa thất bại: ${response.status}`);
 
         const activePageLink = document.querySelector(".pagination .page-item.active .page-link");
@@ -375,6 +391,10 @@ async function addButton2(id, row) {
                 body: JSON.stringify(orderDetailData)
             });
 
+            if (response.status === 403) {
+                transPage("forbiden.html");
+                return;
+            }
             if (!response.ok) throw new Error(`Thêm thất bại: ${response.status}`);
 
             cart.push({ "id": id, "num": 1 });
@@ -410,6 +430,10 @@ document.getElementById("xemGioHang").addEventListener("click", async () => {
             await closeModal();
             document.getElementById("tbody").classList.remove("d-none");
 
+            if (response.status === 403) {
+                transPage("forbiden.html");
+                return;
+            }
             if (!response.ok) {
                 throw new Error(`Lỗi khi tải sản phẩm ID: ${item.id}`);
             }
