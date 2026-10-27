@@ -37,10 +37,12 @@ async function updateCustomer(customerData) {
     let id = JSON.parse(localStorage.getItem("user")).id;
 
     try {
+        let accessToken = localStorage.getItem('accessToken');
         const response = await fetch(`${urlBE}/customers/${id}`, {
             method: "PUT",
             headers: {
-                "Content-Type": "application/json"
+                'Authorization': `Bearer ${accessToken}`,
+                'Content-Type': 'application/json'
             },
             body: JSON.stringify(customerData),
 
@@ -67,8 +69,14 @@ async function updateCustomer(customerData) {
 async function info() {
     try {
         let id = JSON.parse(localStorage.getItem("user")).id;
-        // const response = await fetch(`${urlBE}/api/auth/profile`, { credentials: 'include' });
-        const response = await fetch(`${urlBE}/customers/${id}`);
+        let accessToken = localStorage.getItem('accessToken');
+        const response = await fetch(`${urlBE}/customers/${id}`, {
+            method: "GET",
+            headers: {
+                'Authorization': `Bearer ${accessToken}`,
+                'Content-Type': 'application/json'
+            }
+        });
 
         if (!response.ok) {
             alert("Lỗi không lấy được thông tin");

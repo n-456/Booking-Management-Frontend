@@ -1,10 +1,10 @@
 const urlBE = "https://booking-management-backend-kdwt.onrender.com";
 
-
+let accessToken = localStorage.getItem('accessToken');
 
 // Định nghĩa hàm kiểm tra trạng thái đăng nhập
 function checkLoginState() {
-    const token = localStorage.getItem("token");
+    const token = localStorage.getItem("accessToken");
     const dropdown1 = document.getElementById("dropdown_1");
     const dropdown2 = document.getElementById("dropdown_2");
 
@@ -26,28 +26,3 @@ function checkLoginState() {
 }
 
 document.addEventListener("DOMContentLoaded", checkLoginState);
-
-
-
-// document.getElementById("sign_out").addEventListener(
-//     "click",
-//     () => {
-//         handleSignOut();
-//     }
-// )
-
-// function handleSignOut() {
-//     fetch(`${urlBE}/api/auth/logout`, {
-//         method: 'POST',
-//         credentials: 'include'
-//     })
-//         .then(response => {
-//             if (response.status == 200) {
-//                 document.getElementById("dropdown_1").classList.remove("d-none");
-//                 document.getElementById("dropdown_2").classList.add("d-none");
-//             }
-//         })
-//         .catch(err => console.error("Lỗi đăng xuất:", err));
-// }
-
-

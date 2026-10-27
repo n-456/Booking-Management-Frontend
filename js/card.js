@@ -19,10 +19,18 @@ document.addEventListener("click", async (e) => {
 // Tải danh sách sản phẩm từ server
 async function loadCards(page) {
     try {
-        const response = await fetch(`${urlBE}/products?page=${page}`);
+        let accessToken = localStorage.getItem('accessToken');
 
+        const response = await fetch(`${urlBE}/products?page=${page}`, {
+            method: 'GET',
+            headers: {
+                'Authorization': `Bearer ${accessToken}`,
+                'Content-Type': 'application/json'
+            }
+        });
+        
         if (!response.ok) {
-            throw new Error(`GET lỗi: ${response.status}`);
+            throw new Error('Lỗi khi gọi API hoặc Token hết hạn!');
         }
 
         const data = await response.json();
@@ -39,7 +47,14 @@ async function loadCards(page) {
 // Lấy thông tin chi tiết của một thẻ
 async function getDetail(id) {
     try {
-        const response = await fetch(`${urlBE}/products/${id}`);
+        let accessToken = localStorage.getItem('accessToken');
+        const response = await fetch(`${urlBE}/products/${id}`, {
+            method: 'GET',
+            headers: {
+                'Authorization': `Bearer ${accessToken}`,
+                'Content-Type': 'application/json'
+            }
+        });
 
         if (!response.ok) {
             console.log("Lỗi không lấy được chi tiết");
@@ -54,8 +69,8 @@ async function getDetail(id) {
     }
 }
 
-let ordered = false;
 let orderId = Number(JSON.parse(localStorage.getItem("orderId"))) || 0;
+let ordered = orderId > 0;
 
 // Add cart
 let cart = JSON.parse(localStorage.getItem("cart")) || [];
@@ -76,13 +91,20 @@ async function addButton(id) {
                 shippingFee: 0,
                 paymentMethod: "none"
             }
+            let accessToken = localStorage.getItem('accessToken');
             let response = await fetch(`${urlBE}/orders`, {
                 method: "POST",
-                headers: { "Content-Type": "application/json" },
+                headers: {
+                    'Authorization': `Bearer ${accessToken}`,
+                    'Content-Type': 'application/json'
+                },
                 body: JSON.stringify(orderData)
             });
 
             if (!response.ok) throw new Error(`Thêm thất bại: ${response.status}`);
+            if (response.status === 403) {
+                transPage("component/forbiden.html");
+            }
 
             const data = await response.json();
             orderId = data.id;
@@ -98,9 +120,13 @@ async function addButton(id) {
             discount: 0
         }
 
+        let accessToken = localStorage.getItem('accessToken');
         response = await fetch(`${urlBE}/orderDetails`, {
             method: "POST",
-            headers: { "Content-Type": "application/json" },
+            headers: {
+                'Authorization': `Bearer ${accessToken}`,
+                'Content-Type': 'application/json'
+            },
             body: JSON.stringify(orderDetailData)
         });
 
@@ -112,63 +138,11 @@ async function addButton(id) {
         showInfoModal("Đã thêm vào giỏ hàng", "OK");
 
         if (!response.ok) throw new Error(`Thêm thất bại: ${response.status}`);
+        if (response.status === 403) {
+            transPage("component/forbiden.html");
+        }
     }
 }
-
-// document.getElementById("xemGioHang").addEventListener("click", async () => {
-//     console.log("Giỏ hàng hiện tại:", cart);
-
-//     try {
-
-//         const paginationEl = document.querySelector(".pagination");
-//         paginationEl.classList.add("d-none");
-
-//         const promises = cart.map(async (item) => {
-
-//             let response = await fetch(`${urlBE}/orderDetails/${item.id}`);
-
-//             if (!response.ok) {
-//                 throw new Error(`Lỗi khi tải đơn hàng ID: ${item.id}`);
-//             }
-
-//             const orderDetail = await response.json();
-//             const productId = orderDetail.productId;
-
-//             response = await fetch(`${urlBE}/products/${productId}`);
-
-//             if (!response.ok) {
-//                 throw new Error(`Lỗi khi tải sản phẩm ID: ${productId}`);
-//             }
-//             const product = await response.json();
-
-//             return {
-//                 ...product,
-//                 num: item.num
-//             };
-//         });
-
-//         const productsData = await Promise.all(promises);
-
-//         clearCards();
-
-//         const productsList = productsData.content !== undefined ? productsData.content : productsData;
-
-//         if (!productsList || productsList.length == 0) {
-//             document.getElementById("info-search").innerText = `Không tìm thấy sản phẩm "${productName}"`;
-//             paginationEl.classList.add("d-none");
-//             return;
-//         }
-
-//         await renderCards(productsList);
-//         console.log("Thông tin chi tiết kèm số lượng:", productsData);
-
-//     } catch (error) {
-//         console.error("Có lỗi xảy ra:", error);
-//     }
-// });
-
-
-
 
 // Hiển thị danh sách các thẻ ra màn hình
 async function renderCards(cards) {

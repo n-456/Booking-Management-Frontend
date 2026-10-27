@@ -1,5 +1,5 @@
 const urlBE = "https://booking-management-backend-kdwt.onrender.com"
-// const urlBE = "http://localhost:8080"
+// let urlBE = "http://localhost:8080"
 
 document.getElementById("signin-form").addEventListener(
     "submit",
@@ -7,8 +7,8 @@ document.getElementById("signin-form").addEventListener(
         event.preventDefault();
 
         const customerData = {
-            email: document.getElementById("email").value,
-            pass: document.getElementById("pwd").value
+            username: document.getElementById("name").value,
+            password: document.getElementById("pwd").value
         };
 
         sign_in(customerData);
@@ -18,22 +18,30 @@ document.getElementById("signin-form").addEventListener(
 async function sign_in(customerData) {
 
     $('#load').show();
-    
+
+    await openModal();
+
+    const form = document.querySelector('form');
+
     try {
         const response = await fetch(`${urlBE}/api/auth/login`, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json'
             },
-            credentials: 'include',
             body: JSON.stringify(customerData)
         })
 
         if (!response.ok) {
-            alert("Sai email hoặc mật khẩu");
+            showInfoModal("Sai tên đăng nhập hoặc mật khẩu", "OK");
+            form.reset();
+            await closeModal();
         } else {
-            const currentCustomer = await response.json();
-            localStorage.setItem("user", JSON.stringify(currentCustomer));
+            let token = await response.json();
+            form.reset();
+            localStorage.setItem("accessToken", (token.accessToken));
+
+            await closeModal();
             transPage("../index.html");
         }
 

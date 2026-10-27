@@ -143,7 +143,14 @@ async function loadProducts(page, productName = "") {
 
         document.getElementById("info").innerText = "";
 
-        const response = await fetch(`${urlBE}/products?page=${page}&name=${productName}`);
+        let accessToken = localStorage.getItem('accessToken');
+        const response = await fetch(`${urlBE}/products?page=${page}&name=${productName}`, {
+            method: "GET",
+            headers: {
+                'Authorization': `Bearer ${accessToken}`,
+                'Content-Type': 'application/json'
+            }
+        });
         await closeModal();
         paginationEl.classList.remove("d-none");
         document.getElementById("tbody").classList.remove("d-none");
@@ -184,9 +191,13 @@ async function addProduct(productData) {
     await openModal();
 
     try {
+        let accessToken = localStorage.getItem('accessToken');
         const response = await fetch(`${urlBE}/products`, {
             method: "POST",
-            headers: { "Content-Type": "application/json" },
+            headers: {
+                'Authorization': `Bearer ${accessToken}`,
+                'Content-Type': 'application/json'
+            },
             body: JSON.stringify(productData)
         });
 
@@ -195,7 +206,14 @@ async function addProduct(productData) {
         const pageCount = document.querySelectorAll(".pagination .page-link").length;
         const targetPage = Math.max(pageCount - 2, 0);
 
-        const response2 = await fetch(`${urlBE}/products?page=${targetPage}`);
+        accessToken = localStorage.getItem('accessToken');
+        const response2 = await fetch(`${urlBE}/products?page=${targetPage}`, {
+            method: "GET",
+            headers: {
+                'Authorization': `Bearer ${accessToken}`,
+                'Content-Type': 'application/json'
+            }
+        });
         const data = await response2.json();
         if (data.numberOfElements != 0) {
             await loadProducts(targetPage);
@@ -231,9 +249,13 @@ async function updateProduct(productData) {
     await openModal();
 
     try {
+        let accessToken = localStorage.getItem('accessToken');
         const response = await fetch(`${urlBE}/products/${id}`, {
             method: "PUT",
-            headers: { "Content-Type": "application/json" },
+            headers: {
+                'Authorization': `Bearer ${accessToken}`,
+                'Content-Type': 'application/json'
+            },
             body: JSON.stringify(productData)
         });
 
@@ -267,8 +289,13 @@ async function deleteProduct(id, row) {
     await openModal();
 
     try {
+        let accessToken = localStorage.getItem('accessToken');
         const response = await fetch(`${urlBE}/products/${id}`, {
-            method: "DELETE"
+            method: "DELETE",
+            headers: {
+                'Authorization': `Bearer ${accessToken}`,
+                'Content-Type': 'application/json'
+            },
         });
 
         if (!response.ok) throw new Error(`Xóa thất bại: ${response.status}`);
@@ -338,9 +365,13 @@ async function addButton2(id, row) {
                 unitPrice: 1,
                 discount: 0
             }
+            let accessToken = localStorage.getItem('accessToken');
             const response = await fetch(`${urlBE}/orderDetails`, {
                 method: "POST",
-                headers: { "Content-Type": "application/json" },
+                headers: {
+                    'Authorization': `Bearer ${accessToken}`,
+                    'Content-Type': 'application/json'
+                },
                 body: JSON.stringify(orderDetailData)
             });
 
@@ -367,7 +398,14 @@ document.getElementById("xemGioHang").addEventListener("click", async () => {
 
 
         const promises = cart.map(async (item) => {
-            const response = await fetch(`${urlBE}/products/${item.id}`);
+            let accessToken = localStorage.getItem('accessToken');
+            const response = await fetch(`${urlBE}/products/${item.id}`, {
+                method: "GET",
+                headers: {
+                    'Authorization': `Bearer ${accessToken}`,
+                    'Content-Type': 'application/json'
+                },
+            });
 
             await closeModal();
             document.getElementById("tbody").classList.remove("d-none");

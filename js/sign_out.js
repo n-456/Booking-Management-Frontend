@@ -9,8 +9,9 @@ document.addEventListener("click", (e) => {
     //     handleSignOut();
     // }
 
-    localStorage.removeItem("token");
+    localStorage.removeItem("accessToken");
     checkLoginState();
+    transPage("component/forbiden.html");
 });
 
 // function handleSignOut() {
