@@ -1,4 +1,6 @@
-let urlBE = "https://booking-management-backend-kdwt.onrender.com";
+// let urlBE = "https://booking-management-backend-kdwt.onrender.com";
+let urlBE = "http://localhost:8080";
+
 
 let accessToken = localStorage.getItem('accessToken');
 
@@ -25,4 +27,34 @@ function checkLoginState() {
     }
 }
 
-document.addEventListener("DOMContentLoaded", checkLoginState);
+document.addEventListener("DOMContentLoaded", () => {
+    checkLoginState();
+    getLastestProduct();
+});
+
+async function getLastestProduct() {
+    let accessToken = localStorage.getItem('accessToken');
+    const response = await fetch(`${urlBE}/products/lastest`, {
+        method: "GET",
+        headers: {
+            'Authorization': `Bearer ${accessToken}`,
+            'Content-Type': 'application/json'
+        }
+    });
+    const product = await response.json();
+    const img = document.getElementById("lastest-product");
+    console.log(img);
+        if (img) img.src = product.img;
+    document.getElementById("lastest-title").innerText = product.name;
+    document.getElementById("lastest-price").innerText = `${formatNumber1(product.unitPrice)} đ`;
+    document.getElementById("lastest-btn").addEventListener("click",()=>{
+        addButton(product.id);
+    })
+}
+
+function formatNumber1(num) {
+    if (num === undefined || num === null || isNaN(num)) {
+        return "0";
+    }
+    return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+}

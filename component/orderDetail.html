@@ -22,26 +22,13 @@
     <header id="header"></header>
 
     <main class="pt-5">
-        <div class="d-flex justify-content-end align-items-center gap-3 sticky-top bg-light"
+        <div class="container d-flex justify-content-end align-items-center gap-3 sticky-top bg-light"
             style="height: 100px; top: 50px; z-index: 11;">
-            <form class="d-flex" id="search">
-                <input class="form-control me-2" type="search" placeholder="Tìm đơn theo tên khách" />
-                <button class="btn btn-outline-dark" type="submit">Tìm</button>
+            <h2 class="me-auto">Chi tiết đơn hàng</h2>
+            <form id="search" class="d-none">
+                <input type="text" placeholder="Nhập ID đơn hàng">
+                <button type="submit">Tìm kiếm</button>
             </form>
-
-            <button type="button" class="btn btn-dark" data-bs-target="#orderDetailModal" id="allOrderDetail">
-                Tất cả chi tiết đơn hàng
-            </button>
-
-            <button type="button" class="btn btn-dark" data-bs-target="#orderDetailModal" id="addOrderDetail">
-                Thêm
-            </button>
-
-            <button type="button" class="btn btn-dark" data-bs-target="#orderDetailModal" id="updateOrderDetail">
-                Sửa
-            </button>
-
-            <button class="btn btn-dark" id="deleteOrderDetail">Xoá</button>
         </div>
 
         <!-- info modal -->
@@ -130,13 +117,9 @@
                                         class="fa-solid fa-down-long text-secondary"></i></button>
                             </div>
                         </th>
-                        <th scope="col">ID sản phẩm
-                            <div>
-                                <button class="btn btn-dark p-0 m-0" onclick="sortOrderDetails('productId')"><i
-                                        class="fa-solid fa-up-long text-secondary"></i></button>
-                                <button class="btn btn-dark p-0 m-0" onclick="sortDescendingOrderDetails('productId')"><i
-                                        class="fa-solid fa-down-long text-secondary"></i></button>
-                            </div>
+                        <th scope="col">Tên sản phẩm
+                        </th>
+                        <th scope="col">Loại
                         </th>
                         <th scope="col">Số lượng
                             <div>
@@ -150,7 +133,8 @@
                             <div>
                                 <button class="btn btn-dark p-0 m-0" onclick="sortOrderDetails('unitPrice')"><i
                                         class="fa-solid fa-up-long text-secondary"></i></button>
-                                <button class="btn btn-dark p-0 m-0" onclick="sortDescendingOrderDetails('unitPrice')"><i
+                                <button class="btn btn-dark p-0 m-0"
+                                    onclick="sortDescendingOrderDetails('unitPrice')"><i
                                         class="fa-solid fa-down-long text-secondary"></i></button>
                             </div>
                         </th>
@@ -162,7 +146,7 @@
                                         class="fa-solid fa-down-long text-secondary"></i></button>
                             </div>
                         </th>
-                        <th scope="col">Xoá</th>
+                        <th>Hình ảnh</th>
                     </tr>
                 </thead>
                 <tbody id="tbody">
@@ -170,11 +154,12 @@
                         <th scope="row" class="text-center align-middle orderDetail-id" style="display: none;">1</th>
                         <td class="orderDetail-orderId text-end align-middle">Order ID</td>
                         <td class="orderDetail-productId text-end align-middle">Product ID</td>
+                        <td class="orderDetail-productName align-middle">Product Name</td>
+                        <td class="orderDetail-category align-middle">Category</td>
                         <td class="orderDetail-quantity text-end align-middle">Quantity</td>
                         <td class="orderDetail-unitPrice text-end align-middle">Unit Price</td>
                         <td class="orderDetail-discount text-end align-middle">Discount</td>
-                        <td class="orderDetail-btn-delete text-center align-middle"><button class="btn btn-danger"
-                                onclick="deleteButton()"><i class="fa-solid fa-trash"></i></button></td>
+                        <td class="align-middle"><img src="" alt="" class="orderDetail-img" style="width: 50px;"></td>
                     </tr>
 
                 </tbody>
@@ -207,6 +192,7 @@
 
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js">  </script>
+    <script src="../js/index.js"></script>
     <script src="../js/loadModal.js"></script>
     <script src="../js/header_footer.js"></script>
     <script src="../js/spinnerModal.js"></script>

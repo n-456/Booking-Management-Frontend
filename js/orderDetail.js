@@ -24,6 +24,30 @@ function reverseFormatDiscount(dStr) {
 }
 
 
+//document.addEventListener("DOMContentLoaded", async () => {
+//    paginationEl.classList.add("d-none");
+//
+//    try {
+//        document.getElementById("tbody").classList.add("d-none");
+//        await openModal();
+//
+//        // Kiểm tra xem có lưu orderId nào từ trang danh sách đơn hàng truyền sang không
+//        const savedOrderId = localStorage.getItem("selectedOrderId");
+//        const searchInput = document.querySelector("#search input");
+//
+//        if (savedOrderId && searchInput) {
+//            searchInput.value = savedOrderId;
+//            // Xóa đi để lần sau truy cập trực tiếp không bị dính lại bộ lọc cũ
+//            localStorage.removeItem("selectedOrderId");
+//            await loadOrderDetails(0, savedOrderId);
+//        } else {
+//            await loadOrderDetails(0);
+//        }
+//
+//    } catch (error) {
+//        console.error("Lỗi khi tải chi tiết đơn hàng:", error);
+//    }
+//});
 document.addEventListener("DOMContentLoaded", async () => {
     paginationEl.classList.add("d-none");
 
@@ -31,15 +55,17 @@ document.addEventListener("DOMContentLoaded", async () => {
         document.getElementById("tbody").classList.add("d-none");
         await openModal();
 
-        // Kiểm tra xem có lưu orderId nào từ trang danh sách đơn hàng truyền sang không
         const savedOrderId = localStorage.getItem("selectedOrderId");
         const searchInput = document.querySelector("#search input");
 
-        if (savedOrderId && searchInput) {
+        if (savedOrderId !== null && savedOrderId !== "") {
+
             searchInput.value = savedOrderId;
-            // Xóa đi để lần sau truy cập trực tiếp không bị dính lại bộ lọc cũ
-            localStorage.removeItem("selectedOrderId"); 
+
             await loadOrderDetails(0, savedOrderId);
+
+            localStorage.removeItem("selectedOrderId");
+
         } else {
             await loadOrderDetails(0);
         }
@@ -48,7 +74,6 @@ document.addEventListener("DOMContentLoaded", async () => {
         console.error("Lỗi khi tải chi tiết đơn hàng:", error);
     }
 });
-
 
 
 // Chuyển trang khi bấm nút phân trang
@@ -69,13 +94,13 @@ tbody.addEventListener("click", (e) => {
     const row = e.target.closest("tr");
     if (!row || row.id === "row-orderDetail-template") return;
 
-    const deleteBtn = e.target.closest(".orderDetail-btn-delete");
-    if (deleteBtn) {
-        e.stopPropagation();
-        const id = row.querySelector(".orderDetail-id").innerText;
-        deleteButton(id, row);
-        return;
-    }
+//    const deleteBtn = e.target.closest(".orderDetail-btn-delete");
+//    if (deleteBtn) {
+//        e.stopPropagation();
+//        const id = row.querySelector(".orderDetail-id").innerText;
+//        deleteButton(id, row);
+//        return;
+//    }
 
     removeActiveRow();
     row.classList.add("active-tr");
@@ -154,13 +179,28 @@ async function addOrderDetail(orderDetailData) {
 
     try {
         let accessToken = localStorage.getItem('accessToken');
-        const response = await fetch(`${urlBE}/orderDetails`, {
+        // const response = await fetch(`${urlBE}/orderDetails`, {
+        //     method: "POST",
+        //     headers: {
+        //         'Authorization': `Bearer ${accessToken}`,
+        //         'Content-Type': 'application/json'
+        //     },
+        //     body: JSON.stringify(orderDetailData)
+        // });
+
+        let params = new URLSearchParams({
+            orderId: orderDetailData.orderId,
+            productId: orderDetailData.productId,
+            quantity: orderDetailData.quantity,
+            unitPrice: orderDetailData.unitPrice,
+            discount: orderDetailData.discount
+        });
+
+        const response = await fetch(`${urlBE}/orderDetails?${params.toString()}`, {
             method: "POST",
             headers: {
-                'Authorization': `Bearer ${accessToken}`,
-                'Content-Type': 'application/json'
-            },
-            body: JSON.stringify(orderDetailData)
+                'Authorization': `Bearer ${accessToken}`
+            }
         });
 
         if (response.status === 403) {
@@ -295,24 +335,24 @@ async function deleteOrderDetail(id, row) {
 }
 
 
-// Bấm nút Xóa chi tiết đơn hàng
-document.getElementById("deleteOrderDetail").addEventListener("click", () => {
-    const row = tbody.querySelector(".active-tr");
-    if (!row) {
-        showInfoModal("Vui lòng chọn chi tiết đơn hàng cần xóa", "OK");
-        return;
-    }
-
-    showInfoModal(
-        "Bạn có chắc chắn muốn xóa chi tiết đơn hàng này không?",
-        "Huỷ",
-        "OK",
-        async () => {
-            const id = row.querySelector(".orderDetail-id").innerText;
-            await deleteOrderDetail(id, row);
-        }
-    );
-});
+//// Bấm nút Xóa chi tiết đơn hàng
+//document.getElementById("deleteOrderDetail").addEventListener("click", () => {
+//    const row = tbody.querySelector(".active-tr");
+//    if (!row) {
+//        showInfoModal("Vui lòng chọn chi tiết đơn hàng cần xóa", "OK");
+//        return;
+//    }
+//
+//    showInfoModal(
+//        "Bạn có chắc chắn muốn xóa chi tiết đơn hàng này không?",
+//        "Huỷ",
+//        "OK",
+//        async () => {
+//            const id = row.querySelector(".orderDetail-id").innerText;
+//            await deleteOrderDetail(id, row);
+//        }
+//    );
+//});
 
 
 function deleteButton(id, row) {
@@ -327,7 +367,7 @@ function deleteButton(id, row) {
 }
 
 // Hiển thị đơn hàng vào Table
-async function loadOrderDetails(page, orderIdQuery = "") {
+async function loadOrderDetails2(page, orderIdQuery = "") {
     document.getElementById("info-search").innerText = "";
 
     try {
@@ -389,6 +429,156 @@ async function loadOrderDetails(page, orderIdQuery = "") {
     }
 }
 
+//// Hiển thị đơn hàng vào Table
+//async function loadOrderDetails(page, orderIdQuery = "") {
+//    document.getElementById("info-search").innerText = "";
+//
+//    try {
+//        paginationEl.classList.add("d-none");
+//        document.getElementById("tbody").classList.add("d-none");
+//        await openModal();
+//
+//        document.getElementById("info").innerText = "";
+//
+//        let accessToken = localStorage.getItem('accessToken');
+//
+//        let apiUrl = `${urlBE}/orders/products?page=${page}`;
+//        if (orderIdQuery !== "") {
+//            apiUrl = `${urlBE}/orders/products?page=${page}&orderId=${orderIdQuery}`;
+//        }
+//
+//        const response = await fetch(apiUrl, {
+//            method: "GET",
+//            headers: {
+//                'Authorization': `Bearer ${accessToken}`,
+//                'Content-Type': 'application/json'
+//            }
+//        });
+//
+//        await closeModal();
+//        paginationEl.classList.remove("d-none");
+//        document.getElementById("tbody").classList.remove("d-none");
+//
+//        if (response.status === 403) {
+//            transPage("forbiden.html");
+//            return;
+//        }
+//        if (!response.ok) throw new Error(`GET lỗi: ${response.status}`);
+//
+//        const data = await response.json();
+//
+//        clearOrderDetails();
+//
+//        const orderDetailsList = data.content !== undefined ? data.content : data;
+//
+//        if (!orderDetailsList || orderDetailsList.length == 0) {
+//            document.getElementById("info-search").innerText = `Không tìm thấy chi tiết đơn hàng với ID "${orderIdQuery}"`;
+//            paginationEl.classList.add("d-none");
+//            return;
+//        }
+//
+//        orderDetailArray.length = 0;
+//        orderDetailArray.push(...orderDetailsList);
+//        renderOrderDetails(orderDetailsList);
+//
+//        if (data.totalPages !== undefined) {
+//            renderPagination(data.totalPages, page);
+//        } else {
+//            const pagination = document.querySelector(".pagination");
+//            if (pagination) pagination.innerHTML = "";
+//        }
+//    } catch (error) {
+//        console.error("Lỗi load orderDetails:", error);
+//    }
+//}
+
+
+async function loadOrderDetails(page, orderIdQuery = "") {
+    document.getElementById("info-search").innerText = "";
+
+    try {
+        paginationEl.classList.add("d-none");
+        document.getElementById("tbody").classList.add("d-none");
+        await openModal();
+
+        document.getElementById("info").innerText = "";
+
+        const accessToken = localStorage.getItem("accessToken");
+
+//        const params = new URLSearchParams({
+//            page: page
+//        });
+//
+//        if (orderIdQuery.trim() !== "") {
+//            params.append("orderId", orderIdQuery.trim());
+//        }
+//
+//        const apiUrl = `${urlBE}/orders/products?${params.toString()}`;
+
+        const params = new URLSearchParams();
+
+        params.append("page", page);
+
+        if (orderIdQuery) {
+            params.append("orderId", orderIdQuery);
+        }
+
+        const apiUrl = `${urlBE}/orders/products?${params.toString()}`;
+
+        console.log("API gọi:", apiUrl);
+
+        const response = await fetch(apiUrl, {
+            method: "GET",
+            headers: {
+                Authorization: `Bearer ${accessToken}`,
+                "Content-Type": "application/json"
+            }
+        });
+
+        if (response.status === 403) {
+            transPage("forbiden.html");
+            return;
+        }
+
+        if (!response.ok) {
+            throw new Error(`GET lỗi: ${response.status}`);
+        }
+
+        const data = await response.json();
+
+        clearOrderDetails();
+
+        const orderDetailsList =
+            data.content !== undefined ? data.content : data;
+
+        if (!orderDetailsList || orderDetailsList.length === 0) {
+            document.getElementById("info-search").innerText =
+                orderIdQuery
+                    ? `Không tìm thấy chi tiết đơn hàng ID "${orderIdQuery}"`
+                    : "Không tìm thấy chi tiết đơn hàng";
+
+            paginationEl.classList.add("d-none");
+            return;
+        }
+
+        orderDetailArray.length = 0;
+        orderDetailArray.push(...orderDetailsList);
+
+        renderOrderDetails(orderDetailsList);
+
+        if (data.totalPages !== undefined) {
+            renderPagination(data.totalPages, page);
+        }
+
+    } catch (error) {
+        console.error("Lỗi load orderDetails:", error);
+    } finally {
+        await closeModal();
+        document.getElementById("tbody").classList.remove("d-none");
+    }
+}
+
+
 async function renderOrderDetails(orderDetails) {
     const template = document.getElementById("row-orderDetail-template");
 
@@ -401,9 +591,15 @@ async function renderOrderDetails(orderDetails) {
         row.querySelector(".orderDetail-id").style.display = "none";
         row.querySelector(".orderDetail-orderId").textContent = orderDetail.orderId;
         row.querySelector(".orderDetail-productId").textContent = orderDetail.productId;
+        row.querySelector(".orderDetail-productId").style.display = "none";
+        row.querySelector(".orderDetail-productName").textContent = orderDetail.name;
+        row.querySelector(".orderDetail-category").textContent = orderDetail.category;
         row.querySelector(".orderDetail-quantity").textContent = formatNumber(orderDetail.quantity);
-        row.querySelector(".orderDetail-unitPrice").textContent = formatNumber(orderDetail.unitPrice);
+        row.querySelector(".orderDetail-unitPrice").textContent = formatNumber(orderDetail.price);
         row.querySelector(".orderDetail-discount").textContent = formatDiscount(orderDetail.discount);
+
+        const img = row.querySelector(".orderDetail-img");
+        if (img) img.src = orderDetail.img;
 
         tbody.appendChild(row);
     });
@@ -449,6 +645,7 @@ async function renderPagination(totalPages, currentPage) {
 function updateRowUI(row, orderDetailData) {
     row.querySelector(".orderDetail-orderId").textContent = orderDetailData.orderId;
     row.querySelector(".orderDetail-productId").textContent = orderDetailData.productId;
+    row.querySelector(".orderDetail-productName").textContent = orderDetailData.name;
     row.querySelector(".orderDetail-quantity").textContent = formatNumber(orderDetailData.quantity);
     row.querySelector(".orderDetail-unitPrice").textContent = formatNumber(orderDetailData.unitPrice);
     row.querySelector(".orderDetail-discount").textContent = formatDiscount(orderDetailData.discount);
@@ -502,7 +699,7 @@ function sortOrderDetails(criteria) {
             listCopy.sort((a, b) => Number(a.quantity) - Number(b.quantity));
             break;
         case 'unitPrice':
-            listCopy.sort((a, b) => Number(a.unitPrice) - Number(b.unitPrice));
+            listCopy.sort((a, b) => Number(a.price) - Number(b.price));
             break;
         case 'discount':
             listCopy.sort((a, b) => Number(a.discount) - Number(b.discount));
@@ -531,7 +728,7 @@ function sortDescendingOrderDetails(criteria) {
             listCopy.sort((a, b) => Number(b.quantity) - Number(a.quantity));
             break;
         case 'unitPrice':
-            listCopy.sort((a, b) => Number(b.unitPrice) - Number(a.unitPrice));
+            listCopy.sort((a, b) => Number(b.price) - Number(a.price));
             break;
         case 'discount':
             listCopy.sort((a, b) => Number(b.discount) - Number(a.discount));

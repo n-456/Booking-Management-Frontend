@@ -1,6 +1,7 @@
-const urlBE = "https://booking-management-backend-kdwt.onrender.com";
-// const urlBE = "http://localhost:8080";
+// const urlBE = "https://booking-management-backend-kdwt.onrender.com";
+let urlBE = "http://localhost:8080";
 
+let orderId = Number(localStorage.getItem("orderId")) || 0;
 const tbody = document.querySelector("tbody");
 const modalEl = document.getElementById("productModal");
 const paginationEl = document.getElementById("pagination");
@@ -54,6 +55,17 @@ tbody.addEventListener("click", (e) => {
 
     removeActiveRow();
     row.classList.add("active-tr");
+});
+
+// Lắng nghe sự kiện thay đổi số lượng
+tbody.addEventListener("change", (e) => {
+    const qtyInput = e.target.closest(".product-quantity");
+    if (!qtyInput) return;
+
+    const row = qtyInput.closest("tr");
+    if (!row || row.id === "row-product-template") return;
+
+    updateQuantity(row.dataset.detailId, qtyInput.value, row);
 });
 
 // Giỏ hàng
@@ -169,6 +181,44 @@ async function loadProducts(page = 0, size = 10) {
     }
 }
 
+// Hàm cập nhật số lượng
+async function updateQuantity(id, quantity, row) {
+    const qtyInput = row.querySelector(".product-quantity");
+    let qty = Math.max(1, Number(quantity));
+    qtyInput.value = qty;
+
+    const orderData = {
+        orderId: Number(orderId),
+        productId: Number(row.querySelector(".product-id").innerText),
+        quantity: qty,
+        discount: 0
+    };
+
+    try {
+        const accessToken = localStorage.getItem("accessToken");
+
+        const response = await fetch(`${urlBE}/orderDetails/${id}`, {
+            method: "PUT",
+            headers: {
+                Authorization: `Bearer ${accessToken}`,
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(orderData)
+        });
+
+        if (!response.ok) {
+            console.error("Lỗi cập nhật:", response.status);
+            console.error(await response.text());
+            throw new Error("Cập nhật thất bại");
+        }
+
+        console.log("Cập nhật thành công:", await response.json());
+
+    } catch (error) {
+        console.error(error);
+    }
+}
+
 let isDeleting = false;
 
 // Xóa sản phẩm
@@ -186,7 +236,7 @@ async function deleteProduct(id, row) {
         localStorage.setItem("cart", JSON.stringify(cart));
 
         let accessToken = localStorage.getItem('accessToken');
-        const response = await fetch(`${urlBE}/orderDetails/${id}`, {
+        const response = await fetch(`${urlBE}/orderDetails/${row.dataset.detailId}`, {
             method: "DELETE",
             headers: {
                 'Authorization': `Bearer ${accessToken}`,
@@ -224,7 +274,7 @@ function deleteButton(id, row) {
     );
 }
 
-let orderId = Number(JSON.parse(localStorage.getItem("orderId"))) || 0;
+//let orderId = Number(JSON.parse(localStorage.getItem("orderId"))) || 0;
 
 
 function confirmCart() {
@@ -238,27 +288,99 @@ function confirmCart() {
     );
 }
 
+// Lấy id customer từ accesstoken
+function getCustomerIdFromToken() {
+    const token = localStorage.getItem("accessToken");
+
+    if (!token) return null;
+
+    try {
+        const payload = JSON.parse(
+            atob(token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/"))
+        );
+
+        console.log("JWT Payload:", payload);
+
+        return payload.id
+            ?? payload.userId
+            ?? payload.customerId
+            ?? payload.sub
+            ?? null;
+
+    } catch (error) {
+        console.error("Lỗi đọc JWT:", error);
+        return null;
+    }
+}
+
 // Nút xác nhận
+//async function addButton2() {
+//    try {
+//        const customerId = getCustomerIdFromToken();
+//
+//        console.log("Customer ID:", customerId);
+//
+//        if (customerId === null || customerId === undefined) {
+//            alert("Không lấy được Customer ID!");
+//            return;
+//        }
+//
+//        const orderData = {
+//            customerId: Number(customerId),
+//            status: "done",
+//            orderDate: new Date(),
+//            shippedDate: new Date(),
+//            shippingFee: 0,
+//            paymentMethod: "none"
+//        };
+//
+//        console.log("Request Payload:", JSON.stringify(orderData));
+//
+//        const accessToken = localStorage.getItem("accessToken");
+//
+//        const response = await fetch(`${urlBE}/orders/${orderId}`, {
+//            method: "PUT",
+//            headers: {
+//                Authorization: `Bearer ${accessToken}`,
+//                "Content-Type": "application/json"
+//            },
+//            body: JSON.stringify(orderData)
+//        });
+//
+//        if (response.status === 403) {
+//            transPage("forbiden.html");
+//            return;
+//        }
+//
+//        if (!response.ok) {
+//            throw new Error(`Sửa thất bại: ${response.status}`);
+//        }
+//
+//        localStorage.removeItem("orderId");
+//        transPage("order.html");
+//
+//    } catch (error) {
+//        console.error("Lỗi xác nhận:", error);
+//    }
+//}
+
 async function addButton2() {
     try {
-        const userObj = JSON.parse(localStorage.getItem("user"));
-        const customerId = userObj?.id || "";
-
         const orderData = {
-            customerId: customerId,
             status: "done",
             orderDate: new Date(),
             shippedDate: new Date(),
             shippingFee: 0,
             paymentMethod: "none"
-        }
+        };
 
-        let accessToken = localStorage.getItem('accessToken');
-        let response = await fetch(`${urlBE}/orders/${orderId}`, {
+        const accessToken = localStorage.getItem("accessToken");
+
+        const response = await fetch(`${urlBE}/orders/${orderId}`, {
             method: "PUT",
             headers: {
-                'Authorization': `Bearer ${accessToken}`,
-                'Content-Type': 'application/json'
+                Authorization: `Bearer ${accessToken}`,
+                "Content-Type": "application/json"
             },
             body: JSON.stringify(orderData)
         });
@@ -267,9 +389,13 @@ async function addButton2() {
             transPage("forbiden.html");
             return;
         }
-        if (!response.ok) throw new Error(`Sửa thất bại: ${response.status}`);
 
-        showInfoModal("Xác nhận mua thành công", "OK");
+        if (!response.ok) {
+            throw new Error(`Sửa thất bại: ${response.status}`);
+        }
+
+        localStorage.removeItem("orderId");
+        transPage("order.html");
 
     } catch (error) {
         console.error("Lỗi xác nhận:", error);
@@ -282,15 +408,23 @@ async function renderProducts(products) {
 
     products.forEach(product => {
         const row = template.cloneNode(true);
+
         row.removeAttribute("id");
         row.style.display = "";
 
-        row.querySelector(".product-id").textContent = product.id;
+        // ID của OrderDetail
+        row.dataset.detailId = product.id;
+
+        // ID của Product
+        row.querySelector(".product-id").textContent = product.productId;
         row.querySelector(".product-id").style.display = "none";
 
         row.querySelector(".product-name").textContent = product.name;
         row.querySelector(".product-category").textContent = product.category;
-        row.querySelector(".product-unit-price").textContent = formatNumber(product.price);
+        row.querySelector(".product-unit-price").textContent =
+            formatNumber(product.price);
+
+        row.querySelector(".product-quantity").value = product.quantity || 1;
 
         const img = row.querySelector(".product-img");
         if (img) img.src = product.img;

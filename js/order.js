@@ -10,6 +10,7 @@ const paginationEl = document.getElementById("pagination");
 const orderArray = [];
 
 let editMode = false;
+let isDeleting = false;
 
 function formatNumber(num) {
     return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
@@ -89,13 +90,19 @@ tbody.addEventListener("click", (e) => {
     row.classList.add("active-tr");
 });
 
-// Hàm chuyển hướng sang trang OrderDetail
+//// Hàm chuyển hướng sang trang OrderDetail
+//function goToOrderDetail(orderId) {
+//    // Lưu orderId vào localStorage để trang order-detail tự động nhận diện và lọc
+//    localStorage.setItem("selectedOrderId", orderId);
+//
+//    // Chuyển hướng sang trang chi tiết đơn hàng
+//    window.location.href = "orderDetail.html";
+//}
+
 function goToOrderDetail(orderId) {
-    // Lưu orderId vào localStorage để trang order-detail tự động nhận diện và lọc
     localStorage.setItem("selectedOrderId", orderId);
-    
-    // Chuyển hướng sang trang chi tiết đơn hàng
-    window.location.href = "orderDetail.html"; 
+
+    window.location.href = "orderDetail.html";
 }
 
 // Bấm nút Tất cả đơn hàng
@@ -268,7 +275,6 @@ async function updateOrder(orderData) {
     }
 }
 
-let isDeleting = false;
 
 // Xóa đơn hàng
 async function deleteOrder(id, row) {
@@ -344,14 +350,27 @@ function deleteButton(id, row) {
 async function loadOrders(page, customerName = "") {
     document.getElementById("info-search").innerText = "";
 
+
     try {
+        let accessToken = localStorage.getItem('accessToken');
+        const responseMe = await fetch(`${urlBE}/customers/me`, {
+            method: "GET",
+            headers: {
+                'Authorization': `Bearer ${accessToken}`,
+                'Content-Type': 'application/json'
+            }
+        })
+
+        const dataMe = await responseMe.json();
+        customerName = dataMe.username;
+
         paginationEl.classList.add("d-none");
         document.getElementById("tbody").classList.add("d-none");
         await openModal();
 
         document.getElementById("info").innerText = "";
 
-        let accessToken = localStorage.getItem('accessToken');
+        accessToken = localStorage.getItem('accessToken');
         const response = await fetch(`${urlBE}/orders?page=${page}&customerName=${encodeURIComponent(customerName)}`, {
             method: "GET",
             headers: {
@@ -452,31 +471,67 @@ async function loadOrdersWithoutCustomer(page) {
     }
 }
 
+//async function renderOrders(orders) {
+//    const template = document.getElementById("row-order-template");
+//
+//    orders.forEach(item => {
+//        const order = item.order;
+//        const customerName = item.customerName;
+//
+//        const row = template.cloneNode(true);
+//        row.removeAttribute("id");
+//        row.style.display = "";
+//
+//        row.querySelector(".order-id").textContent = order.id;
+//        row.querySelector(".order-id").style.display = "none";
+//        row.querySelector(".order-customerId").textContent = order.customerId;
+//
+//        const nameCell = row.querySelector(".order-customerName");
+//        if (nameCell) {
+//            nameCell.textContent = customerName ? customerName : "N/A";
+//        }
+//
+//        row.querySelector(".order-orderDate").textContent = formatDate(order.orderDate);
+//        row.querySelector(".order-status").textContent = order.status;
+//        row.querySelector(".order-total").textContent = order.total;
+//        row.querySelector(".order-shippedDate").textContent = formatDate(order.shippedDate);
+//        row.querySelector(".order-shippingFee").textContent = formatNumber(order.shippingFee);
+//        row.querySelector(".order-paymentMethod").textContent = order.paymentMethod;
+//
+//        tbody.appendChild(row);
+//    });
+//}
+
 async function renderOrders(orders) {
     const template = document.getElementById("row-order-template");
 
     orders.forEach(item => {
         const order = item.order;
-        const customerName = item.customerName;
 
         const row = template.cloneNode(true);
         row.removeAttribute("id");
         row.style.display = "";
 
+        // Hiển thị ID đơn hàng
         row.querySelector(".order-id").textContent = order.id;
-        row.querySelector(".order-id").style.display = "none";
-        row.querySelector(".order-customerId").textContent = order.customerId;
 
-        const nameCell = row.querySelector(".order-customerName");
-        if (nameCell) {
-            nameCell.textContent = customerName ? customerName : "N/A";
-        }
+        row.querySelector(".order-orderDate").textContent =
+            formatDate(order.orderDate);
 
-        row.querySelector(".order-orderDate").textContent = formatDate(order.orderDate);
-        row.querySelector(".order-status").textContent = order.status;
-        row.querySelector(".order-shippedDate").textContent = formatDate(order.shippedDate);
-        row.querySelector(".order-shippingFee").textContent = formatNumber(order.shippingFee);
-        row.querySelector(".order-paymentMethod").textContent = order.paymentMethod;
+//        row.querySelector(".order-status").textContent =
+//            order.status;
+
+        row.querySelector(".order-total").textContent =
+            formatNumber(order.total);
+
+        row.querySelector(".order-shippedDate").textContent =
+            formatDate(order.shippedDate);
+
+        row.querySelector(".order-shippingFee").textContent =
+            formatNumber(order.shippingFee);
+
+        row.querySelector(".order-paymentMethod").textContent =
+            order.paymentMethod;
 
         tbody.appendChild(row);
     });
@@ -521,7 +576,8 @@ async function renderPagination(totalPages, currentPage) {
 // Cập nhật lại các cell trên một Row
 function updateRowUI(row, orderData) {
     row.querySelector(".order-orderDate").textContent = formatDate(orderData.orderDate);
-    row.querySelector(".order-status").textContent = orderData.status;
+//    row.querySelector(".order-status").textContent = orderData.status;
+    row.querySelector(".order-total").textContent = orderData.total;
     row.querySelector(".order-shippedDate").textContent = formatDate(orderData.shippedDate);
     row.querySelector(".order-shippingFee").textContent = formatNumber(orderData.shippingFee);
     row.querySelector(".order-paymentMethod").textContent = orderData.paymentMethod;
@@ -557,7 +613,8 @@ function getFormData() {
 // Đổ dữ liệu từ Row vào Form
 function fillFormFromRow(row) {
     document.getElementById("customerId").value = row.querySelector(".order-customerId").innerText;
-    document.getElementById("status").value = row.querySelector(".order-status").innerText;
+//    document.getElementById("status").value = row.querySelector(".order-status").innerText;
+    document.getElementById("total").value = row.querySelector(".order-total").innerText;
     document.getElementById("orderDate").value = reverseFormatDate(row.querySelector(".order-orderDate").innerText);
     document.getElementById("shippedDate").value = reverseFormatDate(row.querySelector(".order-shippedDate").innerText);
     document.getElementById("shippingFee").value = row.querySelector(".order-shippingFee").innerText;

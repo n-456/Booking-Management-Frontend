@@ -28,18 +28,32 @@
     <!-- main -->
     <main>
         <section id="welcome" class="hero-section">
-            <div class="container">
-                <div class="row align-items-center min-vh-75 pt-5 pb-5">
-                    <div class="col-lg-6 text-white">
-                        <h1>New product</h1>
-                        <p class="w-50">Lorem ipsum dolor sit amet consectetur adipisicing elit. Assumenda eveniet
-                            minus temporibus iure
-                            nesciunt nobis deleniti fuga nam nostrum, quis omnis, ea voluptas reprehenderit,
-                            voluptatem quod cum amet non
-                            corrupti.</p>
-                        <div class="d-flex gap-3 flex-wrap">
-                            <a href="#order" class="btn btn-dark btn-md px-4 fw-bold">Buy Now</a>
-                            <a href="#product" class="btn btn-light btn-md px-4">View Products</a>
+            <div class="container py-5 px-4 rounded-4 shadow-lg"
+                style="background: linear-gradient(135deg, #020203 0%, #2b2b2b 100%);">
+                <div class="row align-items-center g-4">
+                    <!-- Thông tin sản phẩm -->
+                    <div class="col-lg-5 text-white">
+                        <span
+                            class="badge bg-danger text-dark px-3 py-2 rounded-pill fw-bold mb-3 text-uppercase">
+                            Mới nhất</span>
+                        <h1 id="lastest-title" class="fw-bolder display-6 mb-3">Tên sản phẩm</h1>
+                        <p id="lastest-price" class="fw-bold fs-2 mb-4">0đ</p>
+                        <div class="d-flex align-items-center gap-3 flex-wrap">
+                            <button class="btn btn-light btn-lg px-4 text-dark"
+                                id="lastest-btn">Mua ngay
+                            </button>
+                            <a href="#product" class="btn btn-outline-light btn-lg px-4">Xem sản phẩm
+                                khác</a>
+                        </div>
+                    </div>
+
+                    <!-- Hình ảnh sản phẩm -->
+                    <div class="col-lg-7 text-center">
+                        <div
+                            class="position-relative overflow-hidden shadow-lg">
+                            <img src="" alt="Sản phẩm mới" id="lastest-product"
+                                class="img-fluid rounded-3 w-100"
+                                style="object-fit: cover; height: 350px;">
                         </div>
                     </div>
                 </div>

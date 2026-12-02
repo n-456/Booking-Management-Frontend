@@ -22,26 +22,9 @@
     <header id="header"></header>
 
     <main class="pt-5">
-        <div class="d-flex justify-content-end align-items-center gap-3 sticky-top bg-light"
+        <div class="container d-flex justify-content-end align-items-center gap-3 sticky-top bg-light"
             style="height: 100px; top: 50px; z-index: 11;">
-            <form class="d-flex" id="search">
-                <input class="form-control me-2" type="search" placeholder="Tìm đơn theo tên khách" />
-                <button class="btn btn-outline-dark" type="submit">Tìm</button>
-            </form>
-
-            <button type="button" class="btn btn-dark" data-bs-target="#orderModal" id="allOrder">
-                Tất cả đơn hàng
-            </button>
-
-            <button type="button" class="btn btn-dark" data-bs-target="#orderModal" id="addOrder">
-                Thêm
-            </button>
-
-            <button type="button" class="btn btn-dark" data-bs-target="#orderModal" id="updateOrder">
-                Sửa
-            </button>
-
-            <button class="btn btn-dark" id="deleteOrder">Xoá</button>
+            <h2 class="me-auto">Đơn hàng</h2>
         </div>
 
         <!-- info modal -->
@@ -62,18 +45,25 @@
 
                             <div class="row mb-3">
                                 <div class="col-6">
-                                    <label for="name" class="form-label">ID khách hàng:</label>
+                                    <label for="customerId" class="form-label">ID khách hàng:</label>
                                     <input type="text" class="form-control" id="customerId" required>
                                     <div class="invalid-feedback">
                                         Hãy nhập id khách hàng
                                     </div>
                                 </div>
                                 <div class="col-6">
-                                    <label for="price" class="form-label">Trạng thái:</label>
+                                    <label for="status" class="form-label">Trạng thái:</label>
                                     <input type="text" class="form-control" id="status" required>
                                     <div class="invalid-feedback">
                                         Hãy nhập trạng thái
                                     </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <label for="total" class="form-label">Tổng tiền:</label>
+                                <input type="text" class="form-control" id="total" required>
+                                <div class="invalid-feedback">
+                                    Hãy nhập tổng tiền
                                 </div>
                             </div>
                             <div class="row mb-3">
@@ -101,7 +91,7 @@
                                     </div>
                                 </div>
                                 <div class="col-6">
-                                    <label for="paymentMetod" class="form-label">Phương thức thanh toán:</label>
+                                    <label class="form-label">Phương thức thanh toán:</label>
                                     <input type="text" class="form-control" id="paymentMethod" required>
                                     <div class="invalid-feedback">
                                         Hãy nhập phương thức thanh toán
@@ -125,69 +115,121 @@
 
         <div class="container">
             <table class="table table-bordered table-striped table-hover">
+<!--                <thead>-->
+<!--                    <tr class="table-dark sticky-top text-center align-middle" style="top: 150px; z-index: 10;">-->
+
+<!--                        <th scope="col" style="display: none;">ID</th>-->
+<!--                        <th scope="col">ID khách-->
+<!--                            <div>-->
+<!--                                <button class="btn btn-dark p-0 m-0" onclick="sortOrders('customerId')"><i-->
+<!--                                        class="fa-solid fa-up-long text-secondary"></i></button>-->
+<!--                                <button class="btn btn-dark p-0 m-0" onclick="sortDescendingOrders('customerId')"><i-->
+<!--                                        class="fa-solid fa-down-long text-secondary"></i></button>-->
+<!--                            </div>-->
+<!--                        </th>-->
+<!--                        <th scope="col">Tên khách-->
+<!--                            <div>-->
+<!--                                <button class="btn btn-dark p-0 m-0" onclick="sortOrders('customerName')"><i-->
+<!--                                        class="fa-solid fa-up-long text-secondary"></i></button>-->
+<!--                                <button class="btn btn-dark p-0 m-0" onclick="sortDescendingOrders('customerName')"><i-->
+<!--                                        class="fa-solid fa-down-long text-secondary"></i></button>-->
+<!--                            </div>-->
+<!--                        </th>-->
+<!--                        <th scope="col">Ngày đặt hàng-->
+<!--                            <div>-->
+<!--                                <button class="btn btn-dark p-0 m-0" onclick="sortOrders('orderDate')"><i-->
+<!--                                        class="fa-solid fa-up-long text-secondary"></i></button>-->
+<!--                                <button class="btn btn-dark p-0 m-0" onclick="sortDescendingOrders('orderDate')"><i-->
+<!--                                        class="fa-solid fa-down-long text-secondary"></i></button>-->
+<!--                            </div>-->
+<!--                        </th>-->
+<!--                        <th scope="col">Trạng thái</th>-->
+<!--                        <th scope="col">Tổng tiền-->
+<!--                            <div>-->
+<!--                                <button class="btn btn-dark p-0 m-0" onclick="sortOrders('total')"><i-->
+<!--                                        class="fa-solid fa-up-long text-secondary"></i></button>-->
+<!--                                <button class="btn btn-dark p-0 m-0" onclick="sortDescendingOrders('total')"><i-->
+<!--                                        class="fa-solid fa-down-long text-secondary"></i></button>-->
+<!--                            </div>-->
+<!--                        </th>-->
+<!--                        <th scope="col">Ngày giao hàng-->
+<!--                            <div>-->
+<!--                                <button class="btn btn-dark p-0 m-0" onclick="sortOrders('shippedDate')"><i-->
+<!--                                        class="fa-solid fa-up-long text-secondary"></i></button>-->
+<!--                                <button class="btn btn-dark p-0 m-0" onclick="sortDescendingOrders('shippedDate')"><i-->
+<!--                                        class="fa-solid fa-down-long text-secondary"></i></button>-->
+<!--                            </div>-->
+<!--                        </th>-->
+<!--                        <th scope="col">Phí vận chuyển-->
+<!--                            <div>-->
+<!--                                <button class="btn btn-dark p-0 m-0" onclick="sortOrders('shippingFee')"><i-->
+<!--                                        class="fa-solid fa-up-long text-secondary"></i></button>-->
+<!--                                <button class="btn btn-dark p-0 m-0" onclick="sortDescendingOrders('shippingFee')"><i-->
+<!--                                        class="fa-solid fa-down-long text-secondary"></i></button>-->
+<!--                            </div>-->
+<!--                        </th>-->
+<!--                        <th scope="col">Phương thức thanh toán</th>-->
+<!--                        <th scope="col">Xoá</th>-->
+<!--                        <th scope="col">Chi tiết</th>-->
+<!--                    </tr>-->
+<!--                </thead>-->
+<!--                <tbody id="tbody">-->
+<!--                    <tr id="row-order-template" style="display: none;">-->
+<!--                        <th scope="row" class="text-center align-middle order-id" style="display: none;">1</th>-->
+<!--                        <td class="order-customerId text-end align-middle">Customer ID</td>-->
+<!--                        <td class="order-customerName text-end align-middle">Customer Name</td>-->
+<!--                        <td class="order-orderDate text-end align-middle">Order Date</td>-->
+<!--                        <td class="order-status text-end align-middle">Status</td>-->
+<!--                        <td class="order-total text-end align-middle">Total</td>-->
+<!--                        <td class="order-shippedDate text-end align-middle">Shipped Date</td>-->
+<!--                        <td class="order-shippingFee text-end align-middle">Shipping Fee</td>-->
+<!--                        <td class="order-paymentMethod text-end align-middle">Payment Method</td>-->
+<!--                        <td class="order-btn-delete text-center align-middle"><button class="btn btn-danger"-->
+<!--                                onclick="deleteButton()"><i class="fa-solid fa-trash"></i></button></td>-->
+<!--                        <td>-->
+<!--                            <button class="btn btn-sm btn-info order-btn-detail">Chi tiết</button>-->
+<!--                        </td>-->
+<!--                    </tr>-->
+
+<!--                </tbody>-->
                 <thead>
-                    <tr class="table-dark sticky-top text-center align-middle" style="top: 150px; z-index: 10;">
+                <tr class="table-dark sticky-top text-center align-middle"
+                    style="top: 150px; z-index: 10;">
 
-                        <th scope="col" style="display: none;">ID</th>
-                        <th scope="col">ID khách
-                            <div>
-                                <button class="btn btn-dark p-0 m-0" onclick="sortOrders('customerId')"><i
-                                        class="fa-solid fa-up-long text-secondary"></i></button>
-                                <button class="btn btn-dark p-0 m-0" onclick="sortDescendingOrders('customerId')"><i
-                                        class="fa-solid fa-down-long text-secondary"></i></button>
-                            </div>
-                        </th>
-                        <th scope="col">Tên khách
-                            <div>
-                                <button class="btn btn-dark p-0 m-0" onclick="sortOrders('customerName')"><i
-                                        class="fa-solid fa-up-long text-secondary"></i></button>
-                                <button class="btn btn-dark p-0 m-0" onclick="sortDescendingOrders('customerName')"><i
-                                        class="fa-solid fa-down-long text-secondary"></i></button>
-                            </div>
-                        </th>
-                        <th scope="col">Ngày đặt hàng
-                            <div>
-                                <button class="btn btn-dark p-0 m-0" onclick="sortOrders('orderDate')"><i
-                                        class="fa-solid fa-up-long text-secondary"></i></button>
-                                <button class="btn btn-dark p-0 m-0" onclick="sortDescendingOrders('orderDate')"><i
-                                        class="fa-solid fa-down-long text-secondary"></i></button>
-                            </div>
-                        </th>
-                        <th scope="col">Trạng thái</th>
-                        <th scope="col">Ngày giao hàng
-                            <div>
-                                <button class="btn btn-dark p-0 m-0" onclick="sortOrders('shippedDate')"><i
-                                        class="fa-solid fa-up-long text-secondary"></i></button>
-                                <button class="btn btn-dark p-0 m-0" onclick="sortDescendingOrders('shippedDate')"><i
-                                        class="fa-solid fa-down-long text-secondary"></i></button>
-                            </div>
-                        </th>
-                        <th scope="col">Phí vận chuyển
-                            <div>
-                                <button class="btn btn-dark p-0 m-0" onclick="sortOrders('shippingFee')"><i
-                                        class="fa-solid fa-up-long text-secondary"></i></button>
-                                <button class="btn btn-dark p-0 m-0" onclick="sortDescendingOrders('shippingFee')"><i
-                                        class="fa-solid fa-down-long text-secondary"></i></button>
-                            </div>
-                        </th>
-                        <th scope="col">Phương thức thanh toán</th>
-                        <th scope="col">Xoá</th>
-                    </tr>
+                    <th scope="col">ID đơn hàng</th>
+                    <th scope="col">Ngày đặt hàng</th>
+<!--                    <th scope="col">Trạng thái</th>-->
+                    <th scope="col">Tổng tiền</th>
+                    <th scope="col">Ngày giao hàng</th>
+                    <th scope="col">Phí vận chuyển</th>
+                    <th scope="col">Phương thức thanh toán</th>
+                    <th scope="col">Xoá</th>
+                    <th scope="col">Chi tiết</th>
+                </tr>
                 </thead>
-                <tbody id="tbody">
-                    <tr id="row-order-template" style="display: none;">
-                        <th scope="row" class="text-center align-middle order-id" style="display: none;">1</th>
-                        <td class="order-customerId text-end align-middle">Customer ID</td>
-                        <td class="order-customerName text-end align-middle">Customer Name</td>
-                        <td class="order-orderDate text-end align-middle">Order Date</td>
-                        <td class="order-status text-end align-middle">Status</td>
-                        <td class="order-shippedDate text-end align-middle">Shipped Date</td>
-                        <td class="order-shippingFee text-end align-middle">Shipping Fee</td>
-                        <td class="order-paymentMethod text-end align-middle">Payment Method</td>
-                        <td class="order-btn-delete text-center align-middle"><button class="btn btn-danger"
-                                onclick="deleteButton()"><i class="fa-solid fa-trash"></i></button></td>
-                    </tr>
 
+                <tbody id="tbody">
+                <tr id="row-order-template" style="display: none;">
+                    <td class="order-id text-center align-middle">1</td>
+                    <td class="order-orderDate text-end align-middle">Order Date</td>
+<!--                    <td class="order-status text-end align-middle">Status</td>-->
+                    <td class="order-total text-end align-middle">Total</td>
+                    <td class="order-shippedDate text-end align-middle">Shipped Date</td>
+                    <td class="order-shippingFee text-end align-middle">Shipping Fee</td>
+                    <td class="order-paymentMethod text-end align-middle">Payment Method</td>
+
+                    <td class="order-btn-delete text-center align-middle">
+                        <button class="btn btn-danger">
+                            <i class="fa-solid fa-trash"></i>
+                        </button>
+                    </td>
+
+                    <td class="text-center align-middle">
+                        <button class="btn btn-sm btn-info order-btn-detail">
+                            Chi tiết
+                        </button>
+                    </td>
+                </tr>
                 </tbody>
             </table>
 
@@ -218,6 +260,7 @@
 
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js">  </script>
+    <script src="../js/index.js"></script>
     <script src="../js/loadModal.js"></script>
     <script src="../js/header_footer.js"></script>
     <script src="../js/spinnerModal.js"></script>

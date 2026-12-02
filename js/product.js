@@ -374,21 +374,46 @@ function addButton(id, row) {
 async function addButton2(id, row) {
     try {
         if (id != undefined) {
+            // const orderDetailData = {
+            //     orderId: 1,
+            //     productId: id,
+            //     quantity: 1,
+            //     unitPrice: 1,
+            //     discount: 0
+            // }
+            // let accessToken = localStorage.getItem('accessToken');
+            // const response = await fetch(`${urlBE}/orderDetails`, {
+            //     method: "POST",
+            //     headers: {
+            //         'Authorization': `Bearer ${accessToken}`,
+            //         'Content-Type': 'application/json'
+            //     },
+            //     body: JSON.stringify(orderDetailData)
+            // });
+
             const orderDetailData = {
                 orderId: 1,
                 productId: id,
                 quantity: 1,
                 unitPrice: 1,
                 discount: 0
-            }
+            };
+
             let accessToken = localStorage.getItem('accessToken');
-            const response = await fetch(`${urlBE}/orderDetails`, {
+
+            let params = new URLSearchParams({
+                orderId: orderDetailData.orderId,
+                productId: orderDetailData.productId,
+                quantity: orderDetailData.quantity,
+                unitPrice: orderDetailData.unitPrice,
+                discount: orderDetailData.discount
+            });
+
+            const response = await fetch(`${urlBE}/orderDetails?${params.toString()}`, {
                 method: "POST",
                 headers: {
-                    'Authorization': `Bearer ${accessToken}`,
-                    'Content-Type': 'application/json'
-                },
-                body: JSON.stringify(orderDetailData)
+                    'Authorization': `Bearer ${accessToken}`
+                }
             });
 
             if (response.status === 403) {
