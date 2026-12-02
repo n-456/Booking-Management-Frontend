@@ -204,7 +204,7 @@ async function addOrderDetail(orderDetailData) {
         });
 
         if (response.status === 403) {
-            transPage(appUrl("forbiden.html"));
+            transPage(appUrl("component/forbiden.html"));
             return;
         }
         if (!response.ok) throw new Error(`Thêm thất bại: ${response.status}`);
@@ -266,7 +266,7 @@ async function updateOrderDetail(orderDetailData) {
         });
 
         if (response.status === 403) {
-            transPage(appUrl("forbiden.html"));
+            transPage(appUrl("component/forbiden.html"));
             return;
         }
         if (!response.ok) throw new Error(`Sửa thất bại: ${response.status}`);
@@ -313,7 +313,7 @@ async function deleteOrderDetail(id, row) {
         });
 
         if (response.status === 403) {
-            transPage(appUrl("forbiden.html"));
+            transPage(appUrl("component/forbiden.html"));
             return;
         }
         if (!response.ok) throw new Error(`Xóa thất bại: ${response.status}`);
@@ -397,7 +397,7 @@ async function loadOrderDetails2(page, orderIdQuery = "") {
         document.getElementById("tbody").classList.remove("d-none");
 
         if (response.status === 403) {
-            transPage(appUrl("forbiden.html"));
+            transPage(appUrl("component/forbiden.html"));
             return;
         }
         if (!response.ok) throw new Error(`GET lỗi: ${response.status}`);
@@ -536,7 +536,7 @@ async function loadOrderDetails(page, orderIdQuery = "") {
         });
 
         if (response.status === 403) {
-            transPage(appUrl("forbiden.html"));
+            transPage(appUrl("component/forbiden.html"));
             return;
         }
 

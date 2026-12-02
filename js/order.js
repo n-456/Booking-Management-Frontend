@@ -102,7 +102,7 @@ tbody.addEventListener("click", (e) => {
 function goToOrderDetail(orderId) {
     localStorage.setItem("selectedOrderId", orderId);
 
-    window.location.href = appUrl("orderDetail.html");
+    window.location.href = appUrl("component/orderDetail.html");
 }
 
 // Bấm nút Tất cả đơn hàng
@@ -190,7 +190,7 @@ async function addOrder(orderData) {
         });
 
         if (response.status === 403) {
-            transPage(appUrl("forbiden.html"));
+            transPage(appUrl("component/forbiden.html"));
             return;
         }
         if (!response.ok) throw new Error(`Thêm thất bại: ${response.status}`);
@@ -252,7 +252,7 @@ async function updateOrder(orderData) {
         });
 
         if (response.status === 403) {
-            transPage(appUrl("forbiden.html"));
+            transPage(appUrl("component/forbiden.html"));
             return;
         }
         if (!response.ok) throw new Error(`Sửa thất bại: ${response.status}`);
@@ -296,7 +296,7 @@ async function deleteOrder(id, row) {
         });
 
         if (response.status === 403) {
-            transPage(appUrl("forbiden.html"));
+            transPage(appUrl("component/forbiden.html"));
             return;
         }
         if (!response.ok) throw new Error(`Xóa thất bại: ${response.status}`);
@@ -384,7 +384,7 @@ async function loadOrders(page, customerName = "") {
         document.getElementById("tbody").classList.remove("d-none");
 
         if (response.status === 403) {
-            transPage(appUrl("forbiden.html"));
+            transPage(appUrl("component/forbiden.html"));
             return;
         }
         if (!response.ok) throw new Error(`GET lỗi: ${response.status}`);
@@ -439,7 +439,7 @@ async function loadOrdersWithoutCustomer(page) {
         document.getElementById("tbody").classList.remove("d-none");
 
         if (response.status === 403) {
-            transPage(appUrl("forbiden.html"));
+            transPage(appUrl("component/forbiden.html"));
             return;
         }
         if (!response.ok) throw new Error(`GET lỗi: ${response.status}`);

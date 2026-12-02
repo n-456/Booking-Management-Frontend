@@ -143,7 +143,7 @@ async function loadProducts(page = 0, size = 10) {
         });
 
         if (resProduct.status === 403) {
-            transPage(appUrl("forbiden.html"));
+            transPage(appUrl("component/forbiden.html"));
             return;
         }
         if (!resProduct.ok) {
@@ -245,7 +245,7 @@ async function deleteProduct(id, row) {
         });
 
         if (response.status === 403) {
-            transPage(appUrl("forbiden.html"));
+            transPage(appUrl("component/forbiden.html"));
             return;
         }
         if (!response.ok) throw new Error(`Xóa thất bại: ${response.status}`);
@@ -386,7 +386,7 @@ async function addButton2() {
         });
 
         if (response.status === 403) {
-            transPage(appUrl("forbiden.html"));
+            transPage(appUrl("component/forbiden.html"));
             return;
         }
 
@@ -395,7 +395,7 @@ async function addButton2() {
         }
 
         localStorage.removeItem("orderId");
-        transPage(appUrl("forder.html"));
+        transPage(appUrl("component/forder.html"));
 
     } catch (error) {
         console.error("Lỗi xác nhận:", error);
