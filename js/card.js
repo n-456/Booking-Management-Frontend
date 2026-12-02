@@ -110,7 +110,7 @@ async function addButton(id) {
             });
 
             if (orderRes.status === 403) {
-                transPage("component/forbiden.html");
+                transPage("Booking-Management-Frontend/component/forbiden.html");
                 return;
             }
             if (!orderRes.ok) {
@@ -137,7 +137,7 @@ async function addButton(id) {
         });
 
         if (detailRes.status === 403) {
-            transPage("component/forbiden.html");
+            transPage("Booking-Management-Frontend/component/forbiden.html");
             return;
         }
         if (!detailRes.ok) {
@@ -157,7 +157,7 @@ async function addButton(id) {
 
 // Hiển thị danh sách các thẻ ra màn hình
 async function renderCards(cards) {
-    $.get("../component/card.html", function (cardTemplate) {
+    $.get("../Booking-Management-Frontend/component/card.html", function (cardTemplate) {
 
         cards.forEach(function (cardItem) {
             const card = $(cardTemplate);

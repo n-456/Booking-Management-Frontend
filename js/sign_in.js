@@ -42,7 +42,7 @@ async function sign_in(customerData) {
             localStorage.setItem("accessToken", (token.accessToken));
 
             await closeModal();
-            transPage("../index.html");
+            transPage("../Booking-Management-Frontend/index.html");
         }
 
     } catch (error) {

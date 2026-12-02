@@ -24,7 +24,7 @@ function showInfoModal(message, close, ok = "", onOkClick = null) {
     const modalEl = document.getElementById("infoModal");
 
     if (!modalEl) {
-        $('#info').load('../component/infoModal.html', () => {
+        $('#info').load('../Booking-Management-Frontend/component/infoModal.html', () => {
             setTimeout(() => {
                 const newModalEl = document.getElementById("infoModal");
                 // Đăng ký sự kiện click cho nút OK duy nhất 1 lần duy nhất khi load file HTML xong
