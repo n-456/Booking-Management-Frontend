@@ -395,7 +395,7 @@ async function addButton2() {
         }
 
         localStorage.removeItem("orderId");
-        transPage(appUrl("component/forder.html"));
+        transPage(appUrl("component/order.html"));
 
     } catch (error) {
         console.error("Lỗi xác nhận:", error);
