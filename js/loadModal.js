@@ -1,5 +1,5 @@
 $(document).ready(function () {
-    $('#load').load('../Booking-Management-Frontend/component/loadModal.html', function (response, status, xhr) {
+    $('#load').load(appUrl('component/loadModal.html'), function (response, status, xhr) {
         if (status == "error") {
             console.log("Lỗi load file: " + xhr.status + " " + xhr.statusText);
         }

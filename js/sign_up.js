@@ -66,7 +66,7 @@ async function addCustomer(customerData) {
         form.reset();
         localStorage.setItem("token", JSON.stringify(token));
         await closeModal();
-        transPage("../Booking-Management-Frontend/index.html");
+        transPage(appUrl("index.html"));
 
     } catch (error) {
         console.error("Lỗi: ", error);

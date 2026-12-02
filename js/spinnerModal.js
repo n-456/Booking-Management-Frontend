@@ -1,7 +1,7 @@
 let spinnerModal = null
 
 $(document).ready(function () {
-    $('#spinner').load('../Booking-Management-Frontend/component/spinnerModal.html', function (response, status, xhr) {
+    $('#spinner').load(appUrl('component/spinnerModal.html'), function (response, status, xhr) {
         if (status == "error") {
             console.log("Lỗi load file: " + xhr.status + " " + xhr.statusText);
             return;

@@ -11,7 +11,7 @@ document.addEventListener("click", (e) => {
 
     localStorage.removeItem("accessToken");
     checkLoginState();
-    transPage("Booking-Management-Frontend/component/sign_in.html");
+    transPage(appUrl("component/sign_in.html"));
 });
 
 // function handleSignOut() {

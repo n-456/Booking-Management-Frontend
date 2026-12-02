@@ -156,7 +156,7 @@ async function loadProducts(page, productName = "") {
         document.getElementById("tbody").classList.remove("d-none");
 
         if (response.status === 403) {
-            transPage("forbiden.html");
+            transPage(appUrl("forbiden.html"));
             return;
         }
         if (!response.ok) throw new Error(`GET lỗi: ${response.status}`);
@@ -206,7 +206,7 @@ async function addProduct(productData) {
         });
 
         if (response.status === 403) {
-            transPage("forbiden.html");
+            transPage(appUrl("forbiden.html"));
             return;
         }
         if (!response.ok) throw new Error(`Thêm thất bại: ${response.status}`);
@@ -268,7 +268,7 @@ async function updateProduct(productData) {
         });
 
         if (response.status === 403) {
-            transPage("forbiden.html");
+            transPage(appUrl("forbiden.html"));
             return;
         }
         if (!response.ok) throw new Error(`Sửa thất bại: ${response.status}`);
@@ -311,7 +311,7 @@ async function deleteProduct(id, row) {
         });
 
         if (response.status === 403) {
-            transPage("forbiden.html");
+            transPage(appUrl("forbiden.html"));
             return;
         }
         if (!response.ok) throw new Error(`Xóa thất bại: ${response.status}`);
@@ -417,7 +417,7 @@ async function addButton2(id, row) {
             });
 
             if (response.status === 403) {
-                transPage("forbiden.html");
+                transPage(appUrl("forbiden.html"));
                 return;
             }
             if (!response.ok) throw new Error(`Thêm thất bại: ${response.status}`);
@@ -456,7 +456,7 @@ document.getElementById("xemGioHang").addEventListener("click", async () => {
             document.getElementById("tbody").classList.remove("d-none");
 
             if (response.status === 403) {
-                transPage("forbiden.html");
+                transPage(appUrl("forbiden.html"));
                 return;
             }
             if (!response.ok) {
