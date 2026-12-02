@@ -1,5 +1,5 @@
-// const urlBE = "https://booking-management-backend-kdwt.onrender.com"
-let urlBE = "http://localhost:8080";
+ let urlBE = "https://booking-management-backend-kdwt.onrender.com"
+//let urlBE = "http://localhost:8080";
 
 const form = document.querySelector('form');
 
