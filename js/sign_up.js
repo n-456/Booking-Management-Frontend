@@ -38,6 +38,8 @@ async function addCustomer(customerData) {
 
     await openModal();
     localStorage.removeItem("user");
+    localStorage.removeItem("orderId");
+
 
 
     try {

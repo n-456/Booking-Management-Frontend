@@ -11,6 +11,7 @@ document.addEventListener("click", (e) => {
 
     localStorage.removeItem("accessToken");
     localStorage.removeItem("user");
+    localStorage.removeItem("orderId");
     checkLoginState();
     transPage(appUrl("component/sign_in.html"));
 });

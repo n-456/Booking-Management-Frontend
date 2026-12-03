@@ -21,6 +21,8 @@ async function sign_in(customerData) {
 
     await openModal();
     localStorage.removeItem("user");
+    localStorage.removeItem("orderId");
+
 
     const form = document.querySelector('form');
 
