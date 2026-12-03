@@ -37,6 +37,8 @@ async function addCustomer(customerData) {
     $('#load').show();
 
     await openModal();
+    localStorage.removeItem("user");
+
 
     try {
         const response = await fetch(`${urlBE}/api/auth/register`, {

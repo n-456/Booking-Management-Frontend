@@ -20,6 +20,7 @@ async function sign_in(customerData) {
     $('#load').show();
 
     await openModal();
+    localStorage.removeItem("user");
 
     const form = document.querySelector('form');
 

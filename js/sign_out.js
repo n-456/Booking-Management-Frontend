@@ -10,22 +10,7 @@ document.addEventListener("click", (e) => {
     // }
 
     localStorage.removeItem("accessToken");
+    localStorage.removeItem("user");
     checkLoginState();
     transPage(appUrl("component/sign_in.html"));
 });
-
-// function handleSignOut() {
-//     fetch(`${urlBE}/api/auth/logout`, {
-//         method: 'POST',
-//         credentials: 'include'
-//     })
-//         .then(response => {
-//             if (response.status == 200) {
-//                 localStorage.removeItem("user");
-//                 checkLoginState();
-//             }
-//         })
-//         .catch(err => console.error("Lỗi đăng xuất:", err));
-// }
-
-
