@@ -68,7 +68,7 @@ async function addCustomer(customerData) {
         form.reset();
         localStorage.setItem("token", JSON.stringify(token));
         await closeModal();
-        transPage(appUrl("sign_in.html"));
+        transPage(appUrl("component/sign_in.html"));
 
     } catch (error) {
         console.error("Lỗi: ", error);
