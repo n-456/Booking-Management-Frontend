@@ -13,12 +13,24 @@ document.addEventListener("DOMContentLoaded", () => {
     loadCards(0);
 });
 
+//// Lắng nghe sự kiện click chuyển trang pagination
+//document.addEventListener("click", async (e) => {
+//    const link = e.target.closest(".page-link");
+//    if (!link) return;
+//
+//    e.preventDefault();
+//    const page = Number(link.dataset.page);
+//    await loadCards(page);
+//});
+
 // Lắng nghe sự kiện click chuyển trang pagination
 document.addEventListener("click", async (e) => {
     const link = e.target.closest(".page-link");
-    if (!link) return;
+    if (!link || !link.dataset.page) return;
 
     e.preventDefault();
+    if (link.closest(".page-item")?.classList.contains("disabled")) return;
+
     const page = Number(link.dataset.page);
     await loadCards(page);
 });
@@ -183,12 +195,44 @@ async function renderCards(cards) {
     });
 }
 
-// Hiển thị thanh phân trang
+//// Hiển thị thanh phân trang
+//function renderPagination(totalPages, currentPage) {
+//    const pagination = document.querySelector(".pagination");
+//    if (!pagination) return;
+//
+//    let html = "";
+//    for (let p = 0; p < totalPages; p++) {
+//        html += `
+//            <li class="page-item ${p === currentPage ? "active" : ""}">
+//                <a class="page-link" href="#" data-page="${p}">
+//                    ${p + 1}
+//                </a>
+//            </li>
+//        `;
+//    }
+//    pagination.innerHTML = html;
+//}
+
+// Hiển thị thanh phân trang (có nút đầu trang và cuối trang)
 function renderPagination(totalPages, currentPage) {
     const pagination = document.querySelector(".pagination");
     if (!pagination) return;
 
-    let html = "";
+    if (!totalPages || totalPages <= 0) {
+        pagination.innerHTML = "";
+        return;
+    }
+
+    const lastPage = Math.max(totalPages - 1, 0);
+
+    let html = `
+        <li class="page-item ${currentPage <= 0 ? "disabled" : ""}">
+            <a class="page-link" href="#" aria-label="First" data-page="0">
+                <span aria-hidden="true">&laquo;</span>
+            </a>
+        </li>
+    `;
+
     for (let p = 0; p < totalPages; p++) {
         html += `
             <li class="page-item ${p === currentPage ? "active" : ""}">
@@ -198,6 +242,15 @@ function renderPagination(totalPages, currentPage) {
             </li>
         `;
     }
+
+    html += `
+        <li class="page-item ${currentPage >= lastPage ? "disabled" : ""}">
+            <a class="page-link" href="#" aria-label="Last" data-page="${lastPage}">
+                <span aria-hidden="true">&raquo;</span>
+            </a>
+        </li>
+    `;
+
     pagination.innerHTML = html;
 }
 
